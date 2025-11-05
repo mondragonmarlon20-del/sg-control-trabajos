@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>S&G Control de Trabajos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f97316">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>S&G Control de Trabajos</h1>
+    <p class="subtitle">Clientes • Trabajadores • Horas • Impuesto</p>
+  </header>
+
+  <nav class="tabs">
+    <button data-view="clientes" class="tab active">Clientes</button>
+    <button data-view="trabajadores" class="tab">Trabajadores</button>
+    <button data-view="horas" class="tab">Horas diarias</button>
+    <button data-view="empresa" class="tab">Empresa / Impuesto</button>
+    <button data-view="resumen" class="tab">Resumen semanal</button>
+  </nav>
+
+  <main>
+    <!-- CLIENTES -->
+    <section id="view-clientes" class="view active">
+      <h2>Clientes</h2>
+      <form id="form-cliente" class="card">
+        <div class="field">
+          <label>Nombre</label>
+          <input type="text" id="cli-nombre" required>
+        </div>
+        <div class="field">
+          <label>Teléfono</label>
+          <input type="tel" id="cli-telefono">
+        </div>
+        <div class="field">
+          <label>Dirección</label>
+          <input type="text" id="cli-direccion">
+        </div>
+        <div class="field">
+          <label>Correo</label>
+          <input type="email" id="cli-correo">
+        </div>
+        <div class="field">
+          <label>Proyecto</label>
+          <input type="text" id="cli-proyecto">
+        </div>
+        <div class="field">
+          <label>Cobro base diario (sin impuesto)</label>
+          <input type="number" step="0.01" id="cli-costo-diario">
+        </div>
+        <div class="field">
+          <label>Notas</label>
+          <textarea id="cli-notas" rows="2"></textarea>
+        </div>
+        <button type="submit" class="primary">Guardar cliente</button>
+      </form>
+
+      <div class="card">
+        <h3>Listado de clientes</h3>
+        <table id="tabla-clientes">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Proyecto</th>
+              <th>Teléfono</th>
+              <th>Costo diario</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TRABAJADORES -->
+    <section id="view-trabajadores" class="view">
+      <h2>Trabajadores</h2>
+      <form id="form-trabajador" class="card">
+        <div class="field">
+          <label>Nombre</label>
+          <input type="text" id="trab-nombre" required>
+        </div>
+        <div class="field">
+          <label>Teléfono</label>
+          <input type="tel" id="trab-telefono">
+        </div>
+        <div class="field">
+          <label>Puesto</label>
+          <input type="text" id="trab-puesto">
+        </div>
+        <div class="field">
+          <label>Pago por hora</label>
+          <input type="number" step="0.01" id="trab-pago-hora" required>
+        </div>
+        <button type="submit" class="primary">Guardar trabajador</button>
+      </form>
+
+      <div class="card">
+        <h3>Listado de trabajadores</h3>
+        <table id="tabla-trabajadores">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Puesto</th>
+              <th>Pago/hora</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- HORAS DIARIAS -->
+    <section id="view-horas" class="view">
+      <h2>Registro de horas diarias</h2>
+      <form id="form-horas" class="card">
+        <div class="field">
+          <label>Fecha</label>
+          <input type="date" id="hor-fecha" required>
+        </div>
+        <div class="field">
+          <label>Trabajador</label>
+          <select id="hor-trabajador" required></select>
+        </div>
+        <div class="field">
+          <label>Cliente / Proyecto</label>
+          <select id="hor-cliente" required></select>
+        </div>
+        <div class="field">
+          <label>Horas trabajadas</label>
+          <input type="number" step="0.1" id="hor-horas" required>
+        </div>
+        <button type="submit" class="primary">Guardar registro</button>
+      </form>
+
+      <div class="card">
+        <h3>Movimientos recientes</h3>
+        <table id="tabla-horas">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Trabajador</th>
+              <th>Cliente</th>
+              <th>Horas</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- EMPRESA -->
+    <section id="view-empresa" class="view">
+      <h2>Datos de la empresa</h2>
+      <form id="form-empresa" class="card">
+        <div class="field">
+          <label>Nombre empresa</label>
+          <input type="text" id="emp-nombre">
+        </div>
+        <div class="field">
+          <label>Dirección</label>
+          <input type="text" id="emp-direccion">
+        </div>
+        <div class="field">
+          <label>Teléfono</label>
+          <input type="tel" id="emp-telefono">
+        </div>
+        <div class="field">
+          <label>Correo</label>
+          <input type="email" id="emp-correo">
+        </div>
+        <div class="field">
+          <label>Impuesto (%)</label>
+          <input type="number" step="0.01" id="emp-impuesto">
+        </div>
+        <button type="submit" class="primary">Guardar configuración</button>
+      </form>
+    </section>
+
+    <!-- RESUMEN SEMANAL -->
+    <section id="view-resumen" class="view">
+      <h2>Resumen semanal</h2>
+      <div class="card">
+        <div class="field inline">
+          <label>Semana que inicia (lunes sugerido)</label>
+          <input type="date" id="res-fecha-inicio">
+          <button id="btn-calcular-resumen" class="primary" type="button">Calcular</button>
+        </div>
+
+        <div id="resumen-totales" class="resume-grid">
+          <div class="resume-item">
+            <span class="label">Horas totales</span>
+            <span class="value" id="res-horas">0</span>
+          </div>
+          <div class="resume-item">
+            <span class="label">Pago a trabajadores</span>
+            <span class="value" id="res-pago-trab">0</span>
+          </div>
+          <div class="resume-item">
+            <span class="label">Cobro a clientes (sin impuesto)</span>
+            <span class="value" id="res-cobro-base">0</span>
+          </div>
+          <div class="resume-item">
+            <span class="label">Impuesto</span>
+            <span class="value" id="res-impuesto">0</span>
+          </div>
+          <div class="resume-item">
+            <span class="label">Cobro total (con impuesto)</span>
+            <span class="value" id="res-cobro-total">0</span>
+          </div>
+        </div>
+
+        <h3>Detalle por día y cliente</h3>
+        <table id="tabla-resumen">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Cliente</th>
+              <th>Horas</th>
+              <th>Cobro sin impuesto</th>
+              <th>Cobro con impuesto</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>S&G Control de Trabajos • Datos guardados en este dispositivo</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
